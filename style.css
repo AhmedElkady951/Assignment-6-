@@ -1,0 +1,509 @@
+:root {
+
+      --main-color: #CBFE1C;
+
+      .main-heading p {
+
+            &::before,
+            &::after {
+                  content: "";
+                  position: absolute;
+                  width: 50px;
+                  height: 3px;
+                  top: 50%;
+                  transform: translateY(-50%);
+            }
+
+            &::before {
+                  left: 0;
+                  transform: translateX(-140%);
+                  background: linear-gradient(to right, #0B0E13, var(--main-color));
+            }
+
+            &::after {
+
+                  right: 0;
+                  transform: translateX(140%);
+                  background: linear-gradient(to left, #0B0E13, var(--main-color));
+            }
+
+
+      }
+}
+
+
+
+body {
+      font-family: "Days One", sans-serif;
+
+      .main-color {
+            color: var(--main-color);
+      }
+
+      .main-bg {
+            background-color: #0B0E13;
+      }
+
+      .main-padding {
+            padding: 80px 0;
+      }
+}
+
+
+nav {
+
+      .navbar-nav .nav-link.active,
+      .navbar-nav .nav-link.show,
+      .nav-link:focus,
+      .nav-link:hover {
+
+            color: var(--main-color);
+      }
+
+      .nav-link {
+            color: white;
+
+
+      }
+
+      .btn-outline-light,
+      .btn:focus-visible {
+            background-color: var(--main-color);
+            color: black;
+
+            &:hover {
+                  background-color: var(--main-color);
+                  color: black;
+            }
+
+            click:focus {
+                  background-color: var(--main-color);
+                  color: black;
+            }
+      }
+
+      .my-icons {
+            color: white;
+
+            cursor: pointer;
+
+            &:hover {
+                  color: var(--main-color);
+            }
+
+      }
+}
+
+
+.hero {
+
+      background-image: linear-gradient(to right, #000000cf), url(./images/hero-bg.jpg);
+      background-size: cover;
+
+      .btns {
+
+            & :nth-child(1) {
+                  background-color: var(--main-color);
+                  color: black;
+            }
+
+            & :nth-child(2) {
+                  background-color: transparent;
+                  color: var(--main-color);
+                  border: 2px solid var(--main-color);
+
+                  &:hover {
+                        background-color: var(--main-color);
+                        color: black;
+                  }
+            }
+
+      }
+
+      figure {
+            border: 5px solid transparent;
+
+            background: linear-gradient(to right, #05df72, var(--main-color)) border-box;
+      }
+}
+
+
+
+
+
+.game-card {
+      cursor: pointer;
+      aspect-ratio: 16 / 9;
+      background-color: #121824;
+}
+
+.object-fit-cover {
+      object-fit: cover;
+      width: 100%;
+      height: 100%;
+}
+
+.game-overlay {
+      background: var(--main-color);
+      opacity: 0;
+      transition: opacity 0.35s ease-in-out;
+      pointer-events: none;
+}
+
+.game-card:hover .game-overlay {
+      opacity: .75;
+}
+
+.game-badge {
+      background-color: rgba(18, 24, 38, 0.85) !important;
+      color: #ffffff;
+      font-size: .5rem;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 30px;
+      text-transform: uppercase;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.game-badge i {
+      color: var(--main-color) !important;
+      margin-right: 6px;
+}
+
+.custom-carousel-btn {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s linear;
+}
+
+.custom-carousel-btn:hover {
+      border-color: #a3e635;
+      color: #a3e635;
+}
+
+.btn-view-all {
+      border: 1px solid #a3e635;
+      color: #a3e635;
+      background-color: transparent;
+      padding: 10px 24px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      transition: all 0.25s ease-in-out;
+}
+
+.btn-view-all:hover {
+      background-color: #a3e635;
+      color: #0b0f19;
+}
+
+
+
+.what-we-do {
+      .service-card {
+            min-height: 260px;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+
+            h4 {
+                  line-height: 1.4;
+                  letter-spacing: 0.5px;
+            }
+      }
+
+      .dark-card {
+            background-color: #131722;
+            border: 1px solid transparent;
+            position: relative;
+
+            .icon-box {
+                  width: 60px;
+                  height: 60px;
+                  background-color: #1b2030;
+                  transition: background-color 0.3s ease;
+
+                  i {
+                        color: var(--main-color);
+                        transition: color 0.3s ease;
+                  }
+            }
+
+            .corner-clip {
+                  position: absolute;
+                  width: 20px;
+                  height: 20px;
+                  background-color: var(--main-color);
+                  opacity: 0;
+                  transition: opacity 0.25s ease-in;
+            }
+
+            .top-left {
+                  top: 12px;
+                  left: 12px;
+                  clip-path: polygon(0 0, 100% 0, 0 100%);
+            }
+
+            .bottom-right {
+                  bottom: 12px;
+                  right: 12px;
+                  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+            }
+
+            &:hover {
+                  border-color: var(--main-color);
+
+                  .corner-clip {
+                        opacity: 1;
+                  }
+
+                  .icon-box {
+                        background-color: var(--main-color);
+
+                        i {
+                              color: #131722;
+                        }
+                  }
+            }
+      }
+
+      .image-highlight-card {
+            background-color: var(--main-color);
+
+            img {
+                  object-fit: cover;
+                  transform: scale(1.02);
+            }
+      }
+
+      .glow-divider {
+            width: 60%;
+            height: 3px;
+            margin: 30px auto;
+
+
+            background: linear-gradient(to right,
+                        transparent 0%,
+                        var(--main-color) 20%,
+                        var(--main-color) 80%,
+                        transparent 100%);
+      }
+}
+
+.slider,
+.logo-slider-left {
+
+      img {
+            width: 120px;
+      }
+}
+
+.slider-track {
+
+      animation: slider 20s linear infinite;
+}
+
+.slider-track-reverse {
+      animation: slider 20s linear infinite reverse;
+}
+
+@keyframes slider {
+
+      from {
+            transform: translateX(0);
+      }
+
+      to {
+            transform: translateX(-50%);
+      }
+}
+
+.our-team {
+
+      figure {
+            position: relative;
+            cursor: pointer;
+
+            &::before {
+                  content: "";
+                  position: absolute;
+                  inset: 0;
+                  backdrop-filter: grayscale(100%);
+                  z-index: 1;
+                  transition: transform 0.5s linear;
+            }
+
+            &:hover::before {
+                  transform: translateY(-100%);
+            }
+
+
+            &:hover {
+                  h4 {
+                        color: #ffffff;
+                  }
+
+                  .member-role {
+                        color: var(--main-color)
+                  }
+
+                  .member-tag {
+                        color: var(--main-color)
+                  }
+
+                  .member-achievement {
+                        color: rgba(255, 255, 255, 0.7)
+                  }
+            }
+      }
+
+      .member-overlay {
+            z-index: 2;
+            pointer-events: none;
+      }
+
+      h4 {
+            color: #8a8a8a;
+            transition: color 0.3s ease-in-out;
+      }
+
+      .member-role {
+            color: #8a8a8a;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: color 0.3s ease-in-out;
+      }
+
+      .member-tag {
+            writing-mode: vertical-rl;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            color: #8a8a8a;
+            transition: color 0.3s ease-in-out;
+      }
+
+      .member-achievement {
+            color: #656c73;
+            transition: color 0.3s ease-in-out;
+      }
+}
+
+.contact-us {
+      background-color: #0b0e13;
+
+
+      .contact-info-card {
+            background-color: #19222f;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+
+            .icon-badge {
+                  width: 48px;
+                  height: 48px;
+                  min-width: 48px;
+                  background-color: var(--main-color);
+                  color: #0b0e13;
+                  border-radius: 50%;
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+            }
+      }
+
+      .community-gradient-card {
+            background: linear-gradient(135deg, var(--main-color) 0%, #3bfb6b 100%);
+            color: #0b0e13;
+            min-height: 155px;
+
+            p {
+                  color: #0b0e13;
+                  font-weight: 500;
+            }
+
+            .social-circle-btn {
+                  width: 36px;
+                  height: 36px;
+                  background-color: #0b0e13;
+                  color: #ffffff;
+                  border-radius: 50%;
+                  display: inline-flex;
+                  align-items: center;
+                  justify-content: center;
+                  transition: transform 0.2s ease, background-color 0.2s ease;
+                  text-decoration: none;
+
+                  &:hover {
+                        transform: scale(1.1);
+                        background-color: #19222f;
+                  }
+            }
+      }
+
+      .contact-form-card {
+            background-color: #19222f;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+
+            .custom-label {
+                  color: #cbd5e1;
+                  font-size: 0.85rem;
+                  font-weight: 500;
+                  margin-bottom: 0.4rem;
+            }
+
+            .custom-input {
+                  background-color: #242f41 !important;
+                  border: 1px solid rgba(255, 255, 255, 0.05) !important;
+                  color: #ffffff !important;
+                  padding: 12px 16px;
+                  font-size: 0.9rem;
+                  border-radius: 8px;
+                  transition: border-color 0.25s ease-in-out, box-shadow 0.25s ease-in-out;
+
+                  &::placeholder {
+                        color: #5a6e85 !important;
+                  }
+
+                  &:focus {
+                        border-color: var(--main-color) !important;
+                        box-shadow: 0 0 0 3px rgba(203, 254, 28, 0.15) !important;
+                        outline: none;
+                  }
+            }
+
+
+
+            .custom-checkbox {
+                  background-color: #242f41;
+                  border: 1px solid rgba(255, 255, 255, 0.2);
+                  cursor: pointer;
+
+                  &:checked {
+                        background-color: var(--main-color) !important;
+                        border-color: var(--main-color) !important;
+                  }
+            }
+
+            .btn-submit-neon {
+                  background-color: var(--main-color);
+                  color: #0b0e13;
+                  border: none;
+                  border-radius: 8px;
+                  font-size: 0.95rem;
+                  letter-spacing: 0.5px;
+                  transition: transform 0.2s ease, opacity 0.2s ease;
+
+                  &:hover {
+                        opacity: 0.9;
+                        transform: translateY(-1px);
+                  }
+
+                  &:active {
+                        transform: translateY(1px);
+                  }
+            }
+      }
+}
